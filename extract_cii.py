@@ -12,7 +12,6 @@ DASHBOARD_URL = (
 OUTPUT_FILE = Path("cii.json")
 DEBUG_TEXT_FILE = Path("debug_text.txt")
 
-# Mapping de secours Nom (FR/EN) -> Code ISO 2 lettres
 NAME_TO_ISO = {
     "yemen": "YE", "yémen": "YE",
     "ukraine": "UA",
@@ -49,76 +48,77 @@ NAME_TO_ISO = {
 }
 
 
+def parse_delta(token: str) -> int:
+    token = token.strip()
+    if token in ("→", "=", "-", ""):
+        return 0
+    m = re.match(r"^([↑↓▲▼+-])\s*(\d+)$", token)
+    if not m:
+        return 0
+    sign = -1 if m.group(1) in ("↓", "▼", "-") else 1
+    return sign * int(m.group(2))
+
+
 def parse_countries_from_text(raw_text: str) -> list[dict]:
     """
-    Extrait les entrées de type :
-      Ukraine  81  ↑2
-      U:0 C:0 S:32 I:23.5
+    Parse le bloc ligne par ligne généré par innerText :
+      Ukraine
+      81
+      →
+      U:0
+      C:0
+      S:35
+      I:26.5
     """
     lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
     items = []
-    seen_codes = set()
+    seen = set()
 
-    subscore_re = re.compile(
-        r"U:\s*(\d+(?:\.\d+)?)\s+C:\s*(\d+(?:\.\d+)?)\s+S:\s*(\d+(?:\.\d+)?)\s+I:\s*(\d+(?:\.\d+)?)",
-        re.IGNORECASE,
-    )
-    # Ex: "Ukraine 81 ↑2" ou "Yémen 76 →" ou "Syrie 77 ↓1"
-    header_re = re.compile(
-        r"^([A-Za-zÀ-ÿ\s\(\)\-']{2,35}?)\s+(\d{1,3})(?:\s*([↑↓→▲▼\-+])?\s*(\d+)?)?$"
-    )
+    # Restreint la recherche après l'en-tête "INSTABILITÉ PAYS" si présent
+    start_idx = 0
+    for i, line in enumerate(lines):
+        if "INSTABILITÉ PAYS" in line.upper() or "COUNTRY INSTABILITY" in line.upper():
+            start_idx = i + 1
+            break
 
-    for idx, line in enumerate(lines):
-        m_sub = subscore_re.search(line)
-        if not m_sub:
+    re_u = re.compile(r"^U:\s*(\d+(?:\.\d+)?)$", re.IGNORECASE)
+    re_c = re.compile(r"^C:\s*(\d+(?:\.\d+)?)$", re.IGNORECASE)
+    re_s = re.compile(r"^S:\s*(\d+(?:\.\d+)?)$", re.IGNORECASE)
+    re_i = re.compile(r"^I:\s*(\d+(?:\.\d+)?)$", re.IGNORECASE)
+    re_score = re.compile(r"^(\d{1,3})$")
+
+    for i in range(start_idx, len(lines) - 6):
+        name = lines[i]
+        score_m = re_score.match(lines[i + 1])
+        delta_line = lines[i + 2]
+        u_m = re_u.match(lines[i + 3])
+        c_m = re_c.match(lines[i + 4])
+        s_m = re_s.match(lines[i + 5])
+        i_m = re_i.match(lines[i + 6])
+
+        if not (score_m and u_m and c_m and s_m and i_m):
             continue
 
-        unrest, conflict, security, info = (float(m_sub.group(i)) for i in range(1, 5))
-
-        # Cherche la ligne d'en-tête (nom + score + delta) dans les 1 à 4 lignes précédentes
-        name = None
-        score = None
-        delta = 0
-
-        for back in range(1, min(5, idx + 1)):
-            candidate = lines[idx - back]
-            m_head = header_re.match(candidate)
-            if m_head:
-                raw_name = m_head.group(1).strip()
-                raw_score = int(m_head.group(2))
-                arrow = m_head.group(3) or ""
-                raw_delta = int(m_head.group(4)) if m_head.group(4) else 0
-                if arrow in ("↓", "▼", "-"):
-                    delta = -abs(raw_delta)
-                elif arrow in ("↑", "▲", "+"):
-                    delta = abs(raw_delta)
-                else:
-                    delta = 0
-
-                if 0 <= raw_score <= 100:
-                    name = raw_name
-                    score = raw_score
-                    break
-
-        if not name or score is None:
+        score = int(score_m.group(1))
+        if not (0 <= score <= 100):
             continue
 
         code = NAME_TO_ISO.get(name.lower(), "")
         dedup_key = code or name.lower()
-        if dedup_key in seen_codes:
+        if dedup_key in seen:
             continue
-        seen_codes.add(dedup_key)
+        seen.add(dedup_key)
 
         items.append(
             {
                 "code": code,
                 "name": name,
                 "score": score,
-                "approximate24HourMovement": delta,
-                "unrest": unrest,
-                "conflict": conflict,
-                "security": security,
-                "info": info,
+                "approximate24HourMovement": parse_delta(delta_line),
+                "unrest": float(u_m.group(1)),
+                "conflict": float(c_m.group(1)),
+                "security": float(s_m.group(1)),
+                "info": float(i_m.group(1)),
             }
         )
 
@@ -143,13 +143,11 @@ def main():
         print(f"Ouverture de {DASHBOARD_URL} ...")
         page.goto(DASHBOARD_URL, wait_until="domcontentloaded", timeout=45000)
 
-        # Attend que le texte "U:" et "C:" apparaisse (signe que le panneau CII est chargé)
         try:
             page.wait_for_function(
-                "() => /U:\\s*\\d+\\s+C:\\s*\\d+/.test(document.body.innerText)",
+                "() => /U:\\s*\\d+/.test(document.body.innerText) && /C:\\s*\\d+/.test(document.body.innerText)",
                 timeout=30000,
             )
-            # Laisse 3s supplémentaires pour charger toutes les lignes
             page.wait_for_timeout(3000)
         except PlaywrightTimeoutError:
             print("Avertissement : sous-scores U:/C: non détectés dans le délai imparti.")
@@ -162,8 +160,7 @@ def main():
 
     if not countries:
         DEBUG_TEXT_FILE.write_text(body_text[:15000], encoding="utf-8")
-        print(f"0 pays extrait. Extrait du DOM sauvegardé dans {DEBUG_TEXT_FILE}.")
-        # Ne remplace pas un éventuel ancien cii.json valide si l'extraction échoue
+        print(f"0 pays extrait. Extrait sauvegardé dans {DEBUG_TEXT_FILE}.")
         return
 
     payload = {
