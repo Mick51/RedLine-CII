@@ -1,0 +1,49 @@
+name: Extract WorldMonitor CII
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright and Chromium
+        run: |
+          pip install --upgrade pip playwright
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run CII extractor
+        run: python extract_cii.py
+
+      - name: Upload debug text if extraction failed
+        if: ${{ hashFiles('debug_text.txt') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cii-debug-output
+          path: debug_text.txt
+
+      - name: Commit cii.json if updated
+        run: |
+          if [ -f cii.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add cii.json
+            git diff --staged --quiet || git commit -m "chore: update cii.json"
+            git push
+          fi
