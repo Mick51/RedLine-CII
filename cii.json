@@ -2,17 +2,17 @@
   "dataset": "country-instability-index",
   "source": "worldmonitor-dashboard-playwright",
   "capturedAt": "2026-12-25",
-  "observedAt": "2026-12-25T02:01:28.459672+00:00",
+  "observedAt": "2026-12-25T09:43:14.285450+00:00",
   "countries": [
     {
       "code": "UA",
       "name": "Ukraine",
-      "score": 99,
-      "approximate24HourMovement": 0,
-      "unrest": 3.0,
+      "score": 98,
+      "approximate24HourMovement": -2,
+      "unrest": 0.0,
       "conflict": 31.0,
-      "security": 35.0,
-      "info": 32.0
+      "security": 25.0,
+      "info": 34.0
     },
     {
       "code": "SY",
@@ -22,7 +22,7 @@
       "unrest": 14.0,
       "conflict": 0.0,
       "security": 35.0,
-      "info": 0.0
+      "info": 0.5
     },
     {
       "code": "YE",
@@ -35,14 +35,24 @@
       "info": 0.0
     },
     {
+      "code": "RU",
+      "name": "Russie",
+      "score": 70,
+      "approximate24HourMovement": 2,
+      "unrest": 0.0,
+      "conflict": 15.0,
+      "security": 45.0,
+      "info": 30.0
+    },
+    {
       "code": "PK",
       "name": "Pakistan",
       "score": 70,
       "approximate24HourMovement": 0,
       "unrest": 0.0,
-      "conflict": 33.0,
+      "conflict": 15.0,
       "security": 35.0,
-      "info": 2.0
+      "info": 0.0
     },
     {
       "code": "MX",
@@ -51,8 +61,8 @@
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 6.0,
-      "info": 0.5
+      "security": 10.0,
+      "info": 0.0
     },
     {
       "code": "IR",
@@ -62,17 +72,7 @@
       "unrest": 0.0,
       "conflict": 19.0,
       "security": 35.0,
-      "info": 18.0
-    },
-    {
-      "code": "IL",
-      "name": "Israël",
-      "score": 66,
-      "approximate24HourMovement": 2,
-      "unrest": 54.0,
-      "conflict": 37.0,
-      "security": 35.0,
-      "info": 0.0
+      "info": 15.0
     },
     {
       "code": "IQ",
@@ -81,28 +81,28 @@
       "approximate24HourMovement": 2,
       "unrest": 0.0,
       "conflict": 32.0,
-      "security": 5.0,
-      "info": 10.0
+      "security": 2.0,
+      "info": 4.5
+    },
+    {
+      "code": "IL",
+      "name": "Israël",
+      "score": 65,
+      "approximate24HourMovement": -4,
+      "unrest": 54.0,
+      "conflict": 37.0,
+      "security": 14.0,
+      "info": 0.0
     },
     {
       "code": "AF",
       "name": "Afghanistan",
-      "score": 66,
-      "approximate24HourMovement": 2,
+      "score": 63,
+      "approximate24HourMovement": -4,
       "unrest": 0.0,
-      "conflict": 44.0,
-      "security": 9.0,
-      "info": 4.5
-    },
-    {
-      "code": "RU",
-      "name": "Russie",
-      "score": 66,
-      "approximate24HourMovement": -3,
-      "unrest": 0.0,
-      "conflict": 15.0,
-      "security": 45.0,
-      "info": 21.0
+      "conflict": 33.0,
+      "security": 10.0,
+      "info": 0.0
     },
     {
       "code": "KP",
@@ -122,7 +122,7 @@
       "unrest": 0.0,
       "conflict": 26.0,
       "security": 35.0,
-      "info": 0.5
+      "info": 2.0
     },
     {
       "code": "MM",
@@ -141,8 +141,8 @@
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 3.0,
-      "security": 0.0,
-      "info": 2.0
+      "security": 4.0,
+      "info": 0.0
     },
     {
       "code": "LB",
@@ -151,17 +151,17 @@
       "approximate24HourMovement": 0,
       "unrest": 69.0,
       "conflict": 2.0,
-      "security": 30.0,
-      "info": 4.0
+      "security": 27.0,
+      "info": 1.0
     },
     {
       "code": "CN",
       "name": "Chine",
       "score": 50,
-      "approximate24HourMovement": 7,
+      "approximate24HourMovement": 4,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 16.0,
+      "security": 15.0,
       "info": 20.0
     },
     {
@@ -172,7 +172,7 @@
       "unrest": 5.0,
       "conflict": 0.0,
       "security": 35.0,
-      "info": 1.0
+      "info": 2.0
     },
     {
       "code": "CU",
@@ -182,7 +182,7 @@
       "unrest": 0.0,
       "conflict": 0.0,
       "security": 0.0,
-      "info": 4.0
+      "info": 5.0
     },
     {
       "code": "BR",
@@ -191,8 +191,8 @@
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 16.0,
-      "info": 1.0
+      "security": 0.0,
+      "info": 0.5
     },
     {
       "code": "AE",
@@ -202,7 +202,7 @@
       "unrest": 0.0,
       "conflict": 0.0,
       "security": 53.0,
-      "info": 3.0
+      "info": 0.5
     },
     {
       "code": "QA",
@@ -211,8 +211,8 @@
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 0.0,
-      "info": 0.0
+      "security": 13.0,
+      "info": 1.0
     },
     {
       "code": "TR",
@@ -232,17 +232,7 @@
       "unrest": 21.0,
       "conflict": 0.0,
       "security": 0.0,
-      "info": 0.0
-    },
-    {
-      "code": "EG",
-      "name": "Égypte",
-      "score": 22,
-      "approximate24HourMovement": 2,
-      "unrest": 0.0,
-      "conflict": 0.0,
-      "security": 35.0,
-      "info": 0.0
+      "info": 0.5
     },
     {
       "code": "PL",
@@ -251,7 +241,7 @@
       "approximate24HourMovement": 9,
       "unrest": 0.0,
       "conflict": 1.0,
-      "security": 40.0,
+      "security": 35.0,
       "info": 0.0
     },
     {
@@ -272,22 +262,32 @@
       "unrest": 0.0,
       "conflict": 0.0,
       "security": 0.0,
-      "info": 0.0
+      "info": 2.0
     },
     {
       "code": "KR",
       "name": "Corée du Sud",
-      "score": 17,
-      "approximate24HourMovement": 0,
+      "score": 19,
+      "approximate24HourMovement": 2,
       "unrest": 51.0,
       "conflict": 0.0,
-      "security": 0.0,
-      "info": 0.0
+      "security": 17.0,
+      "info": 4.0
+    },
+    {
+      "code": "EG",
+      "name": "Égypte",
+      "score": 18,
+      "approximate24HourMovement": -4,
+      "unrest": 0.0,
+      "conflict": 0.0,
+      "security": 2.0,
+      "info": 0.5
     },
     {
       "code": "TW",
       "name": "Taïwan",
-      "score": 16,
+      "score": 17,
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 0.0,
@@ -295,24 +295,24 @@
       "info": 0.0
     },
     {
-      "code": "US",
-      "name": "États-Unis",
-      "score": 14,
+      "code": "JP",
+      "name": "Japon",
+      "score": 13,
       "approximate24HourMovement": 0,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 34.0,
-      "info": 20.0
+      "security": 20.0,
+      "info": 6.5
     },
     {
-      "code": "JP",
-      "name": "Japon",
+      "code": "US",
+      "name": "États-Unis",
       "score": 12,
       "approximate24HourMovement": 2,
       "unrest": 0.0,
       "conflict": 0.0,
-      "security": 2.0,
-      "info": 9.0
+      "security": 14.0,
+      "info": 20.0
     }
   ]
 }
